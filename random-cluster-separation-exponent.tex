@@ -1,0 +1,849 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The optimal exponent in a separation inequality for random-cluster measures with cluster weight below two},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\lra}{\leftrightarrow}
+\newcommand{\nlra}{\not\leftrightarrow}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\act}{\mathcal A}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sN}{\mathsf N}
+\newcommand{\sU}{\mathsf U}
+\newcommand{\sX}{\mathsf X}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\sL}{\mathsf L}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sT}{\mathsf T}
+\newcommand{\E}{\mathbb E}
+\tikzset{v/.style={circle,draw,fill=white,inner sep=1.3pt},t/.style={rectangle,draw,fill=black,inner sep=2pt},blob/.style={draw,rounded corners=8pt},every picture/.style={line width=.5pt,>=Stealth}}
+\title{The optimal exponent in a separation inequality for random-cluster measures with cluster weight below two}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conditioning a random-cluster measure on the event $D$ that two vertices of a set $W$ are in different clusters makes the clusters of $W$ smaller. For cluster weight $1\le q<2$ we bound this effect on the connection of another vertex $i$ to $W$ on an arbitrary finite graph:
+\[
+P(i\nlra W\mid D)\le P(i\nlra W)^{(2-q)/(4-q)} .
+\]
+Wu and Yang proved an inequality of this kind, in a more general setting, with the exponent $((2-q)/500)^2$ for $1<q<2$, and Pei showed that no exponent above $(2-q)/(4-q)$ is possible. For events that ask for $k$ terminals in different clusters the optimal exponent is $(2-q)/(2k-q)$. In both cases we find the largest possible value of $P(i\nlra W\mid D)$ when $P(i\nlra W)$ is given. It follows that conditioning on $D$ reduces the probability of $i\lra W$ at most by the factor $k(2-q)/(2k-q)$, and this constant is also optimal.
+\end{abstract}
+\noindent\textbf{Keywords.} Random-cluster model; FK percolation; correlation inequality; boundary conditions; ghost field.
+
+\noindent\textbf{MSC 2020.} 60K35; 82B43; 82B20.
+
+\section{Introduction}\label{s:intro}
+\subsection{The model and the main theorem}
+\leavevmode\phantomsection\label{par:model}%
+Let $G=(V,E)$ be a finite graph, possibly with multiple edges and loops, and let every edge $f$ have an odds parameter $w_f\in[0,\infty)$. The random-cluster measure with cluster weight $q\ge1$ is the probability measure $P$ on sets $\omega\subset E$ of open edges with
+\begin{equation}\label{e:fk}
+P(\omega)=\frac1Z\,w(\omega)\,q^{\kappa(\omega)},\qquad w(\omega)=\prod_{f\in\omega}w_f ,
+\end{equation}
+\leavevmode\phantomsection\label{par:kap}where $\kappa(\omega)$ is the number of clusters, that is, of connected components of $(V,\omega)$, isolated vertices included, and $Z$ is the normalizing sum. \leavevmode\phantomsection\label{par:pf}In terms of edge probabilities, $w_f=p_f/(1-p_f)$. \leavevmode\phantomsection\label{par:conn}We write $x\lra y$ if $x$ and $y$ are in the same cluster and $x\lra W$ if $x\lra y$ for some $y\in W$; otherwise we write $x\nlra W$. \leavevmode\phantomsection\label{par:PW}For $W\subset V$ let $P^W$ be the measure on the same edge set in which all vertices of $W$ are identified (``wired''), so that $\kappa(\omega)$ in \eqref{e:fk} is replaced by the number of clusters after the identification. The notation is collected in the \hyperref[app:notation]{table at the end}.
+
+\leavevmode\phantomsection\label{par:D}%
+Fix a nonempty set $W\subset V$ of \emph{terminals}, an integer $k\ge2$ and a nonempty family $\Fam$ of $k$-element subsets of $W$. Let
+\[
+D=\{\text{there is }F\in\Fam\text{ whose }k\text{ vertices are in }k\text{ different clusters}\}.
+\]
+The event $D$ is decreasing. Conditioning on $D$ makes the clusters of the terminals smaller, so it makes the event $i\nlra W$ more likely for a vertex $i\notin W$. We ask by how much.
+
+\leavevmode\phantomsection\label{par:zeta}%
+For $0\le m<1$ put
+\begin{equation}\label{e:beta}
+\zeta(m)=\frac{1+(q-1)m}{1-m},\qquad
+\eps_k=\frac{2-q}{2k-q},\qquad
+\beta_k(m)=\frac{q}{k\,\zeta(m)^{\eps_k}-(k-q)},
+\end{equation}
+and $\beta_k(1)=0$. The function $\zeta$ increases from $1$ to $\infty$, so $\beta_k$ decreases from $1$ to $0$.
+
+\begin{theorem}\label{t:main}
+Let $1\le q<2$ and $k\ge2$. For every finite graph with finite odds, all $W$, $\Fam$ as above and every $i\in V\setminus W$,
+\begin{equation}\label{e:main}
+P(i\nlra W\mid D)\ \le\ \beta_k(m_*)\ \le\ \beta_k(m)\ \le\ P(i\nlra W)^{\eps_k},
+\end{equation}
+\leavevmode\phantomsection\label{par:m}where $m=P(i\lra W)$ and $m_*=P^W(i\lra W)$.
+\end{theorem}
+
+In words: if $i$ misses the terminals with small probability $\delta$, then after conditioning on their separation it misses them with probability at most $\delta^{\eps_k}$. The bound does not depend on the size of the graph or on the number of terminals.
+
+\begin{theorem}\label{t:sharp}
+Let $1\le q<2$, $k\ge2$ and $0<m<1$. The supremum of $P(i\nlra W\mid D)$ over all finite graphs with finite odds, $|W|=k$, $\Fam=\{W\}$ and $P(i\lra W)=m$ equals $\beta_k(m)$. Consequently, if $\eps>\eps_k$, the inequality $P(i\nlra W\mid D)\le P(i\nlra W)^{\eps}$ is false for some finite graph.
+\end{theorem}
+
+For $k=2$ the exponent is $\eps_2=(2-q)/(4-q)$.
+
+\begin{corollary}\label{c:linear}
+In the setting of Theorem~\ref{t:main},
+\[
+P(i\lra W\mid D)\ \ge\ \frac{k(2-q)}{2k-q}\,P^W(i\lra W)\ \ge\ \frac{k(2-q)}{2k-q}\,P(i\lra W),
+\]
+and the constant cannot be increased in either inequality for $P(i\lra W\mid D)$.
+\end{corollary}
+
+For $k=2$ the constant is $2(2-q)/(4-q)$, which is $2/3$ for independent percolation. By positive association $P(i\lra W\mid D)\le P(i\lra W)$, so the quotient of these two probabilities lies between this constant and $1$. Figure~\ref{f:events} shows the events, Figure~\ref{f:exponent} the exponents, Figure~\ref{f:bound} the function $\beta_2$, and Figure~\ref{f:linear} the quotient in the corollary.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}
+\draw[blob] (-.4,-.5) rectangle (1.7,1.5); \draw[blob] (2.3,-.5) rectangle (4.4,1.5); \draw[blob] (1.2,2.0) rectangle (2.9,3.0);
+\node[t,label=below:$x$] (x) at (.3,0) {}; \node[t,label=below:$y$] (y) at (3.7,0) {}; \node[v,label=right:$i$] (i) at (2.2,2.6) {};
+\node[v] (a) at (.9,.9) {}; \node[v] (b) at (1.3,.2) {}; \node[v] (c) at (2.8,.7) {}; \node[v] (d) at (3.6,1.1) {}; \node[v] (e) at (1.6,2.4) {};
+\draw (x)--(a)--(b); \draw (y)--(d)--(c); \draw (e)--(i); \draw[dotted] (b)--(c) (a)--(e) (d)--(i);
+\node at (2,-1.1) {$D$ and $i\nlra W$};
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\draw[blob] (-.4,-.5) -- (1.7,-.5) -- (1.7,1.7) -- (3.0,2.0) -- (3.0,3.1) -- (1.1,3.1) -- (-.4,1.5) -- cycle; \draw[blob] (2.3,-.5) rectangle (4.4,1.5);
+\node[t,label=below:$x$] (x) at (.3,0) {}; \node[t,label=below:$y$] (y) at (3.7,0) {}; \node[v,label=above:$i$] (i) at (2.2,2.5) {};
+\node[v] (a) at (.9,.9) {}; \node[v] (b) at (1.3,.2) {}; \node[v] (c) at (2.8,.7) {}; \node[v] (d) at (3.6,1.1) {}; \node[v] (e) at (1.6,2.3) {};
+\draw (x)--(a)--(b); \draw (y)--(d)--(c); \draw (a)--(e)--(i); \draw[dotted] (b)--(c) (d)--(i);
+\node at (2,-1.1) {$D$ and $i\lra W$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two terminals $W=\{x,y\}$ (squares) and the test vertex $i$. Open edges are solid, closed edges dotted, and the clusters with more than one vertex are encircled. In both pictures $x$ and $y$ are separated.}\label{f:events}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.62\linewidth]{fig/exponent.pdf}
+\caption{The optimal exponents $\eps_2,\eps_3,\eps_4$ as functions of $q$. The thin line at the bottom is the exponent $((2-q)/500)^2$ of \cite{WY2}, which is at most $4\cdot10^{-6}$ and cannot be told from zero at this scale.}\label{f:exponent}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.49\linewidth]{fig/bound.pdf}\hfill\includegraphics[width=.49\linewidth]{fig/scatter.pdf}
+\caption{Left: the optimal bound $\beta_2(1-P(i\nlra W))$ and the power $P(i\nlra W)^{\eps_2}$ as a thin line, for three values of $q$. Right: the pairs $(P(i\nlra W),P(i\nlra W\mid D))$ for 500 random graphs with $q=3/2$, two terminals, at most five vertices and at most seven edges, computed by enumeration. They lie between the diagonal (thin) and the curve $\beta_2$.}\label{f:bound}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.6\linewidth]{fig/linear.pdf}
+\caption{The smallest possible quotient $P(i\lra W\mid D)/P(i\lra W)$ for $k=2$ as a function of $m=P(i\lra W)$, that is, the function $(1-\beta_2(m))/m$. It increases from the constant of Corollary~\ref{c:linear} (dots) to $1$.}\label{f:linear}
+\end{figure}
+
+\subsection{Earlier results}\label{ss:earlier}
+\leavevmode\phantomsection\label{par:WY}%
+Let every vertex $x$ of a finite graph have a weight $\rho_x\ge0$, let $n>0$, and call a cluster large if its total weight is at least $n$. For vertex sets $A_-,A_+,S$ let $D(A_-,A_+)$ be the event that there are two different large clusters, one meeting $A_-$ and the other meeting $A_+$, and let $V_S$ be the event that no large cluster meets $S$. Wu and Yang \cite[Theorem 1.2]{WY2} proved that
+\begin{equation}\label{e:WY}
+P(D(A_-,A_+)\cap V_S)\le P(D(A_-,A_+))\,P(V_S)^{\gamma}
+\end{equation}
+for $1<q<2$ with $\gamma=((2-q)/500)^2$, and they deduced from it that the critical wired measure on $\mathbb Z^d$, $d\ge3$, has no infinite cluster. For independent percolation they had proved \eqref{e:WY} with $\gamma=1/3$ \cite[(3.1)]{WY1}. Pei \cite{Pei} extended the consequences to other graphs, and showed that \eqref{e:WY} is false for some finite graph if $\gamma>(2-q)/(4-q)$ \cite[Proposition 11]{Pei}. It is remarked there that $1/3$ is therefore optimal at $q=1$, that no positive exponent is possible at $q=2$, and that for $1<q<2$ the optimal exponent is not known.
+
+Theorem~\ref{t:main} gives \eqref{e:WY} with $\gamma=(2-q)/(4-q)$ in the case that $S$ is a single vertex, every vertex weight is either $0$ or at least $n$, and $A_-$ and $A_+$ contain only vertices of positive weight: take for $W$ the set of all vertices of positive weight and for $\Fam$ the pairs $\{x,y\}$ with $x\in A_-$, $y\in A_+$, $x\ne y$. Pei's examples are in this class. So in this class the optimal exponent is $(2-q)/(4-q)$. For general sets $S$ and general vertex weights we do not have the optimal exponent; see Section~\ref{s:open}. The half of Theorem~\ref{t:sharp} that excludes larger exponents is due to Pei for $k=2$, and our examples are a variant of the examples there.
+
+A comparison of free and wired boundary conditions enters the proof. For a finite graph, $W\subset V$ and $i\in V$,
+\begin{equation}\label{e:freewired}
+P(i\nlra W)\le \zeta(m_*)^{-(2-q)/q},\qquad P(i\lra W)\ge(2-q)\,P^W(i\lra W).
+\end{equation}
+\leavevmode\phantomsection\label{par:theta}This is due to Gladden \cite[Theorem C]{Gladden}, who also derives that the infinite-volume percolation probabilities $\theta^0$ and $\theta^1$ of the free and the wired measure satisfy $\theta^0\ge(2-q)\,\theta^1$; the constant is optimal by an example of Pei \cite[Proposition 3]{Pei}. With the exponent $((2-q)/500)^2$ such a comparison is in \cite[Lemma 2.1]{WY2}. We use the field version of \eqref{e:freewired}, Proposition~\ref{p:field} below, and include a proof, since our proof of Theorem~\ref{t:main} has the same structure. There is a formal relation between the two results: $(2-q)/q=(2-q)/(2k-q)$ for $k=q$. It is explained in Remark~\ref{r:weights}. Other recent connection inequalities for the random-cluster model with $q\ge1$ are in \cite{JLS}.
+
+\subsection{Infinite graphs}
+\leavevmode\phantomsection\label{par:inf}%
+Let $V$ be countable and let $w_f\ge0$ be the odds of the edges of a graph on $V$. For an increasing sequence $V_1\subset V_2\subset\cdots$ of finite sets with union $V$ let $P_n$ be the measure \eqref{e:fk} for the graph induced on $V_n$. On events that depend on finitely many edges the $P_n$ converge to the free measure $P_\infty$; see \cite{Grimmett}.
+
+\begin{corollary}\label{c:infinite}
+Let $1\le q<2$, let $W$ be finite and $P_\infty(D)>0$. Then \eqref{e:main} without its first bound, that is
+\[
+P_\infty(i\nlra W\mid D)\le\beta_k\bigl(P_\infty(i\lra W)\bigr)\le P_\infty(i\nlra W)^{\eps_k},
+\]
+and $P_\infty(i\lra W\mid D)\ge \frac{k(2-q)}{2k-q}P_\infty(i\lra W)$ hold.
+\end{corollary}
+
+\subsection{Why this exponent, and how it is proved}
+\leavevmode\phantomsection\label{par:proof}%
+The exponent can be read off from a critical tree whose leaves are joined to all terminals. Under $P^W$ all terminals are one vertex, so a cluster that reaches them can do so in one way. Given $D$, it has $k$ possibilities, but can use only one of them, and two branches that have reached different terminals exclude each other. So the odds of a connection to a given terminal decrease faster along the tree than in the wired case, and the quotient of the two odds tends to $\eps_k$ (Lemma~\ref{l:ratio}). Theorem~\ref{t:main} says that no graph is worse than such a tree.
+
+The method is that of Wu and Yang \cite{WY2}. One adds an auxiliary external field $B$ and proves a stronger inequality between partition sums that depend on $B$. The edges at $i$ are removed one at a time by deletion and contraction, and on the deleted graph the field at the other endpoint is shifted. The rates at which $B$ acts in the different sums are free parameters. We choose them such that the inequality for one edge holds with equality to second order (Lemma~\ref{l:scalar}); this determines the exponent. When no edge is left at $i$, one needs an inequality without root for arbitrary fields. We prove it by conditioning on the clusters of the terminals. It then reduces to a comparison of the pressure of a free random-cluster measure at four values of the field (Lemma~\ref{l:pressure}), which we obtain from the field version of \eqref{e:freewired} by comparing averages over two intervals. The scheme is shown in Figure~\ref{f:scheme}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt}]
+\node (s) at (0,0) {weights of one edge\\ Lemma \ref{l:scalar}};
+\node (f) at (5,0) {one source in a field\\ Proposition \ref{p:field}};
+\node (p) at (10,0) {pressure at four fields\\ Lemma \ref{l:pressure}};
+\node (u) at (10,-1.8) {separation, no root\\ Lemma \ref{l:unrooted}};
+\node (r) at (5,-1.8) {separation, root $i$\\ Lemma \ref{l:rooted}};
+\node (m) at (0,-1.8) {$B=0$\\ Theorem \ref{t:main}};
+\draw[->] (s)--(f); \draw[->] (f)--(p); \draw[->] (p)--(u); \draw[->] (u)--(r); \draw[->] (r)--(m); \draw[->] (s)--(r);
+\end{tikzpicture}
+\caption{The steps of the proof of Theorem~\ref{t:main}.}\label{f:scheme}
+\end{figure}
+
+Section~\ref{s:prelim} contains standard facts and two elementary lemmas. Section~\ref{s:field} treats one source in a field, Section~\ref{s:pressure} the pressure, and Section~\ref{s:sep} proves Theorem~\ref{t:main} and the corollaries. Section~\ref{s:sharp} proves Theorem~\ref{t:sharp}, and Section~\ref{s:open} contains open problems.
+
+\section{Preliminaries}\label{s:prelim}
+\leavevmode\phantomsection\label{par:rt}%
+In Sections~\ref{s:prelim}--\ref{s:sep} we assume $1<q<2$ unless stated otherwise, and put
+\[
+r=q-1,\qquad t=2-q,\qquad a=\frac tq .
+\]
+Then $r,t\in(0,1)$, $r+t=1$ and $1-r^2=tq$. All statements for $q=1$ follow by continuity, since for a fixed finite graph with finite odds all the probabilities are continuous in $q$ and $P(D)>0$.
+
+\subsection{Comparison}
+\leavevmode\phantomsection\label{par:dom}The only external input on random-cluster measures is the following theorem of Fortuin, Kasteleyn and Ginibre \cite{FKG}: if $\mu$ is a strictly positive probability measure on the subsets of a finite set with $\mu(\omega\cup\omega')\mu(\omega\cap\omega')\ge\mu(\omega)\mu(\omega')$ for all $\omega,\omega'$, then $\E_\mu[XY]\ge\E_\mu[X]\,\E_\mu[Y]$ for all increasing functions $X,Y$. We say that $\mu$ \emph{dominates} $\nu$ if $\E_\mu X\ge\E_\nu X$ for every increasing $X$. \leavevmode\phantomsection\label{par:GS}For a finite graph $G$ and $S\subset V$ let $G-S$ be the graph induced on $V\setminus S$.
+
+\begin{lemma}\label{l:fkg}
+Let $q\ge1$ and let $P$ be the measure \eqref{e:fk} on a finite graph.
+\begin{enumerate}
+\item[(i)] \leavevmode\phantomsection\label{par:EP}$\E[XY]\ge\E[X]\E[Y]$ for increasing $X,Y$, and also for decreasing $X,Y$. If $X\ge0$ is increasing with $\E X>0$, then the measure with density $X/\E X$ with respect to $P$ dominates $P$. If $X$ is decreasing instead, it is dominated by $P$.
+\item[(ii)] If edges are deleted, the new measure is dominated by the restriction of $P$ to the remaining edges. If vertices are identified, the new measure dominates $P$. If odds are increased, the new measure dominates $P$.
+\item[(iii)] \leavevmode\phantomsection\label{par:T}Let $T\subset V$ be nonempty and let $S$ be the union of the clusters that meet $T$. Given $S$ and the states of all edges with an endpoint in $S$, the other edges have the law \eqref{e:fk} of the graph $G-S$. The same holds for $P^T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Edges with odds zero can be removed, so assume $w_f>0$ for all $f$. Adding an edge $f$ to $\omega$ reduces $\kappa$ by one if its endpoints are not joined in $\omega$, and by zero otherwise. So the decrease becomes smaller when $\omega$ grows, which gives $\kappa(\omega\cup\omega')+\kappa(\omega\cap\omega')\ge\kappa(\omega)+\kappa(\omega')$. Since $w(\omega\cup\omega')w(\omega\cap\omega')=w(\omega)w(\omega')$, the hypothesis of the theorem of Fortuin, Kasteleyn and Ginibre holds. It gives (i), where for decreasing functions one changes signs. Deleting an edge is the same as conditioning on the decreasing event that it is closed. Increasing odds gives a density proportional to an increasing product. If the vertices of a set $T$ are identified, $\kappa(\omega)$ decreases by the number of clusters meeting $T$ minus one. This number is decreasing in $\omega$, so the new measure has an increasing density with respect to $P$. This proves (ii). In (iii), all edges between $S$ and its complement are closed, and the weight of $\omega$ is the product of a factor that depends on the edges with an endpoint in $S$ and of the weight of the configuration in $G-S$.
+\end{proof}
+
+\subsection{Fields}
+\leavevmode\phantomsection\label{par:field}%
+A field is a function $H:V\to\mathbb R$; we write $H(S)=\sum_{x\in S}H_x$ for $S\subset V$. \leavevmode\phantomsection\label{par:psi}For $v\in\mathbb R$ put
+\begin{equation}\label{e:psi}
+\psi(v)=\frac{e^v+r}q,\qquad I(v)=\log\psi(v)-\frac vq .
+\end{equation}
+\leavevmode\phantomsection\label{par:Phi}With $\prod_C$ denoting the product over the clusters $C$ of $\omega$, define
+\begin{equation}\label{e:Phi}
+\Lambda(H)=\log\E\prod_C\psi(H(C)),\qquad \Phi(H)=\Lambda(H)-\frac{H(V)}q=\log\E\prod_Ce^{I(H(C))} .
+\end{equation}
+If the graph has to be indicated, \leavevmode\phantomsection\label{par:LJ}we write $\Lambda_J,\Phi_J$ for the graph $J$; a field on $V$ is then restricted to the vertices of $J$. For the empty graph these are zero.
+
+\leavevmode\phantomsection\label{par:ghost}%
+Let $H\ge0$. Add a vertex $g$, the ghost, and for every $x\in V$ an edge between $x$ and $g$ with odds $e^{H_x}-1$. Let $P_H$ be the random-cluster measure of this graph and put
+\[
+m_x(H)=P_H(x\lra g).
+\]
+Summing over the edges at $g$, a cluster $C$ of the configuration $\omega\subset E$ is either joined to $g$, with total weight $e^{H(C)}-1$, or not, with weight $q$. So the restriction of $P_H$ to $E$ has the density proportional to $\prod_C\psi(H(C))$ with respect to $P$, and given $\omega$ the clusters are joined to $g$ independently with probabilities
+\begin{equation}\label{e:hit}
+\frac{e^{H(C)}-1}{e^{H(C)}+r}=1-\frac1{\psi(H(C))} .
+\end{equation}
+See Figure~\ref{f:ghost}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\draw[blob] (-.4,-.5) rectangle (1.9,.6); \draw[blob] (2.6,-.5) rectangle (4.1,.6); \draw[blob] (4.8,-.5) rectangle (7.1,.6);
+\node[v] (a) at (0,0) {}; \node[v] (b) at (.8,.2) {}; \node[v] (c) at (1.5,-.1) {}; \node[v] (d) at (3,0) {}; \node[v] (e) at (3.7,.1) {}; \node[v] (f) at (5.2,0) {}; \node[v] (h) at (6,.2) {}; \node[v] (k) at (6.7,-.1) {};
+\draw (a)--(b)--(c) (d)--(e) (f)--(h)--(k);
+\node[t,label=above:$g$] (g) at (3.35,2.1) {};
+\draw (b)--(g) (c)--(g); \draw (f)--(g); \draw[dotted] (a)--(g) (d)--(g) (e)--(g) (h)--(g) (k)--(g);
+\node[font=\small] at (.75,-.95) {$e^{H(C_1)}-1$}; \node[font=\small] at (3.35,-.95) {$q$}; \node[font=\small] at (5.95,-.95) {$e^{H(C_3)}-1$};
+\end{tikzpicture}
+\caption{The graph with the ghost $g$. Below each cluster $C$ of the original graph is the total weight of the states of its edges to $g$ of the kind shown: at least one of them open (first and third cluster) or all closed (second cluster).}\label{f:ghost}
+\end{figure}
+
+\begin{lemma}\label{l:psi}
+\begin{enumerate}
+\item[(i)] For $u,v\ge0$: $\psi(u)\psi(v)\le\psi(u+v)$, $\psi(v)\le e^v$, $\psi(v)\ge e^{v/q}$ and $I(-v)\ge I(v)$.
+\item[(ii)] For $H\ge0$, $\partial\Phi/\partial H_x=\frac rq\,m_x(H)$ and $\partial\Lambda/\partial H_x=\frac1q+\frac rq\,m_x(H)$.
+\item[(iii)] Let $J$ be an induced subgraph of $G$, let $H\ge0$ and $0\le s\le s'$. Then $\Lambda_J(H)\le\Lambda_G(H)$ and $\Phi_J(s'H)-\Phi_J(sH)\le\Phi_G(s'H)-\Phi_G(sH)$. Moreover $\Phi_J(-H)\ge\Phi_J(H)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We have $q(e^{u+v}+r)-(e^u+r)(e^v+r)=r(e^u-1)(e^v-1)\ge0$, using $q-r=1$, and $qe^v-e^v-r=r(e^v-1)\ge0$. The third inequality is that of the weighted arithmetic and geometric means of $e^v$ and $1$ with weights $1/q$ and $r/q$. For the last one, the derivative of $I(-v)-I(v)$ is
+\[
+\frac2q-\frac{1}{1+re^{v}}-\frac1{1+re^{-v}}=\frac{2}{1+r}-\frac{2+ry}{1+r^2+ry},\qquad y=e^v+e^{-v}\ge2 .
+\]
+The last fraction equals $2/(1+r)$ for $y=2$ and is nonincreasing in $y$ since $r(1+r^2)\le2r$. So the derivative is nonnegative for $v\ge0$.
+
+(ii) The logarithmic derivative of $\psi(H(C))$ is $e^{H(C)}/(e^{H(C)}+r)$, and
+\[
+\frac{e^{v}}{e^{v}+r}=\frac1q+\frac rq\cdot\frac{e^v-1}{e^v+r} .
+\]
+Now average over the measure with density proportional to $\prod_C\psi(H(C))$ and use \eqref{e:hit}.
+
+(iii) By Lemma~\ref{l:fkg}(ii) the probability that $x$ is joined to $g$ is not larger for $J$ than for $G$. So the first two inequalities follow from (ii) by integration along the ray $sH$, since $\Lambda_J(0)=\Phi_J(0)=0$. The last one follows from \eqref{e:Phi} and $I(-v)\ge I(v)$.
+\end{proof}
+
+\subsection{One edge}
+\leavevmode\phantomsection\label{par:kappa}%
+Let $b\ge q$ be a real number and put
+\begin{equation}\label{e:rates}
+\eps=\frac t{2b-q},\qquad u=b\,\eps,\qquad c=(b-q)\,\eps .
+\end{equation}
+We shall use $b=q$, for which $\eps=a$, $u=t$, $c=0$, and $b=k$, for which $\eps=\eps_k$. From $\eps(2b-q)=t$ and $1-r^2=tq$ we get
+\begin{equation}\label{e:rel}
+u+c=t,\qquad u-c=q\eps,\qquad u^2-c^2=\eps(1-r^2),\qquad c+\eps=u-r\eps,\qquad 0\le c\le u\le t<1 .
+\end{equation}
+
+\begin{lemma}\label{l:scalar}
+\leavevmode\phantomsection\label{par:wsig}Let $w>0$, $0\le z\le\log(1+w)$ and $w_\sigma=w_\sigma(z)=1+w-e^{\sigma z}$. Then $w_\sigma\ge0$ for $\sigma\le1$ and
+\begin{equation}\label{e:scalar}
+w_c\,w_1^{\eps}\le w_u\,w_{-r}^{\eps} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\sigma\le1$ we have $e^{\sigma z}\le e^z\le1+w$. For $z=\log(1+w)$ we have $w_1=0$. Let $z<\log(1+w)$. \leavevmode\phantomsection\label{par:fv}For $|v|<\log(1+w)$ we have
+\[
+f(v):=-\log\frac{1+w-e^v}{w}=\log\frac w{1+w}+\sum_{n\ge1}\frac{e^{nv}}{n(1+w)^n}=\sum_{j\ge0}a_jv^j
+\]
+with $a_0=f(0)=0$ and $a_j>0$ for $j\ge1$; the rearrangement is justified since the double series converges absolutely for $|v|<\log(1+w)$. We have to show that $f(cz)+\eps f(z)\ge f(uz)+\eps f(-rz)$. The difference is $\sum_{j\ge1}a_jz^j\,d_j$ with
+\[
+d_j=\eps\bigl(1-(-r)^j\bigr)-(u^j-c^j).
+\]
+By \eqref{e:rel}, $d_1=\eps(1+r)-(u-c)=0$. The sequence $u^j-c^j$, $j\ge1$, is nonincreasing, because
+\[
+(u^j-c^j)-(u^{j+1}-c^{j+1})=u^{j-1}u(1-u)-c^{j-1}c(1-c)\ge0,
+\]
+where $u(1-u)-c(1-c)=(u-c)(1-u-c)\ge0$. So for $j\ge2$ we get $u^j-c^j\le u^2-c^2=\eps(1-r^2)\le\eps(1-(-r)^j)$, and $d_j\ge0$.
+\end{proof}
+
+The coefficient $d_2$ is zero, so \eqref{e:scalar} is an equality up to terms of third order in $z$. Figure~\ref{f:weights} shows the four functions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.6\linewidth]{fig/weights.pdf}
+\caption{The functions $w_\sigma(z)/w$ of Lemma~\ref{l:scalar} for $q=3/2$, $b=2$, $w=3/2$, where $\eps=1/5$, $u=2/5$, $c=1/10$ and $r=1/2$.}\label{f:weights}
+\end{figure}
+
+\begin{lemma}\label{l:holder}
+\leavevmode\phantomsection\label{par:hold}Let $s>0$ and let $N_0,n_1,X_0,x_1,U_0,u_1,Y_0,y_1\ge0$ be such that $N=N_0+n_1$ and $X=X_0+x_1$ are positive and $n_1/N=x_1/X$. \leavevmode\phantomsection\label{par:UY}If $N_0X_0^s\le U_0Y_0^s$, $n_1x_1^s\le u_1y_1^s$, $U\ge U_0+u_1$ and $Y\ge Y_0+y_1$, then $NX^s\le UY^s$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:hoelder}Let $\theta=n_1/N$ and $\lambda=1/(1+s)$. Then $(N_0X_0^s)^{\lambda}=(1-\theta)(NX^s)^\lambda$ and $(n_1x_1^s)^\lambda=\theta(NX^s)^\lambda$. Hence, by H\"older's inequality,
+\[
+(NX^s)^\lambda\le U_0^\lambda Y_0^{1-\lambda}+u_1^\lambda y_1^{1-\lambda}\le(U_0+u_1)^\lambda(Y_0+y_1)^{1-\lambda}\le(UY^s)^\lambda .\qedhere
+\]
+\end{proof}
+
+\section{One source in a field}\label{s:field}
+\leavevmode\phantomsection\label{par:Ci}%
+Let $C_i$ be the cluster of $i$. The following proposition is \cite[Theorem C, (1.4)]{Gladden}.
+
+\begin{proposition}\label{p:field}
+Let $1<q<2$. For every finite graph, every field $H\ge0$ and every vertex $i$,
+\begin{equation}\label{e:field}
+\E\,e^{-aH(C_i)}\le\zeta(m_i(H))^{-a}\le1-t\,m_i(H).
+\end{equation}
+\end{proposition}
+
+We give a proof, in which $b=q$ in \eqref{e:rates}, so that $\eps=a$, $u=t$ and $c=0$.
+
+\leavevmode\phantomsection\label{par:foursums}%
+Let $H,B\ge0$ be two fields. Define $\sL,\sA_+,\sA_-,\sT$ as the sums over all $\omega\subset E$ of $w(\omega)$ times the product over the clusters $C$ of $\omega$ of the factors in Table~\ref{tab:four}, where $h=H(C)$ and $b'=B(C)$. In the \emph{rooted} version a vertex $i$, the root, is given, and the first row is used for the cluster $C_i$. In the \emph{unrooted} version only the second row is used.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|cccc}
+cluster & $\sL$ & $\sA_+$ & $\sA_-$ & $\sT$\\ \hline
+contains the root & $e^{-ah}$ & $e^{h+b'}$ & $e^{-rb'}$ & $e^{tb'}$\\
+other & $q$ & $e^{h+b'}+r$ & $e^h-1+e^{-rb'}+r$ & $e^{tb'}+r$
+\end{tabular}
+\caption{The cluster factors of the four sums in Section~\ref{s:field}; $h$ and $b'$ are the total fields $H(C)$, $B(C)$ of the cluster.}\label{tab:four}
+\end{table}
+
+\begin{lemma}\label{l:four}
+For every finite graph and all fields $H,B\ge0$, both unrooted and with any root $i$,
+\begin{equation}\label{e:four}
+\sL\,\sA_+^{a}\le\sT\,\sA_-^{a}.
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{l:four} and Proposition~\ref{p:field}]
+We use induction on $|V|+|E|$. For each graph we first prove \eqref{e:four} for all roots and fields, then \eqref{e:field}, and then the unrooted version of \eqref{e:four}. All sums are positive. For the graph without vertices there is nothing to prove. Edges with odds zero can be removed, and a loop $f$ multiplies all four sums by $1+w_f$, so it can be removed, too.
+
+\emph{Step 1: the rooted version.} If no edge is left at $i$, the root contributes the factors $e^{-ah}e^{a(h+b')}=e^{ab'}$ on the left of \eqref{e:four} and $e^{tb'}e^{-arb'}=e^{ab'}$ on the right, with $h=H_i$, $b'=B_i$, since $t-ar=a$. They cancel, and what remains is the unrooted version for $G-\{i\}$.
+
+Otherwise let $f$ be an edge between $i$ and $j\ne i$ with odds $w>0$. Let the subscript $0$ indicate the sums for the graph without $f$, and the subscript $1$ those for the graph in which $f$ is contracted, where the fields of $i$ and $j$ are added at the new vertex, which is the new root. Let $(z)$ indicate that $B_j$ is replaced by $B_j+z$. The configurations that contain $f$ correspond to those of the contracted graph, with the same clusters and fields. So each of the four sums is $\sY=\sY_0(0)+w\sY_1$. \leavevmode\phantomsection\label{par:sigsum}For $\sY=\sA_+,\sA_-,\sT$ let $\sigma=1,-r,t$ be the rate with which $B$ enters. We claim that, for $z\ge0$,
+\begin{equation}\label{e:shift}
+\sY_0(z)-\sY_0(0)=(e^{\sigma z}-1)\,\sY_1,\qquad\text{hence}\qquad \sY=\sY_0(z)+w_\sigma(z)\,\sY_1 .
+\end{equation}
+Consider a configuration $\omega$ of the graph without $f$. If $j\in C_i$, the shift multiplies the weight of $\omega$ by $e^{\sigma z}$, and $\omega$ has the same weight in $\sY_1$. If $j$ is in another cluster $C$, then the shift changes the factor of $C$ by $(e^{\sigma z}-1)e^{h+b'}$, $(e^{\sigma z}-1)e^{-rb'}$ or $(e^{\sigma z}-1)e^{tb'}$, respectively. The product of $e^{h+b'}$, $e^{-rb'}$ or $e^{tb'}$ with the factor of $C_i$ is the factor of the cluster $C\cup C_i$ in the contracted graph. This proves \eqref{e:shift}. The splitting is shown in Figure~\ref{f:split}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\node[v,label=left:$i$] (i) at (0,0) {}; \node[v,label=right:$j$] (j) at (1.4,0) {}; \draw (i)--node[above]{$w$}(j); \draw (i)--(.1,-.9) (i)--(-.5,-.8) (j)--(1.3,-.9) (j)--(1.9,-.8); \node[font=\small] at (1.75,.5) {$B_j$};
+\end{scope}
+\node at (2.9,-.3) {$=$};
+\begin{scope}[xshift=4.3cm]
+\node[v,label=left:$i$] (i) at (0,0) {}; \node[v,label=right:$j$] (j) at (1.4,0) {}; \draw (i)--(.1,-.9) (i)--(-.5,-.8) (j)--(1.3,-.9) (j)--(1.9,-.8); \node[font=\small] at (1.7,.5) {$B_j+z$};
+\end{scope}
+\node at (7.9,-.3) {$+\ (1+w-e^{\sigma z})\ \times$};
+\begin{scope}[xshift=10.6cm]
+\node[v] (i) at (0,0) {}; \draw (i)--(.3,-.9) (i)--(-.6,-.8) (i)--(-.2,-.9) (i)--(.7,-.8); \node[font=\small] at (0,.45) {$B_i+B_j$};
+\end{scope}
+\end{tikzpicture}
+\caption{The splitting \eqref{e:shift} at an edge between the root $i$ and $j$. For $z=0$ this is ordinary deletion and contraction. For $z>0$ part of the weight is moved from the contracted to the deleted graph, and the amount depends on the rate $\sigma$ of the sum.}\label{f:split}
+\end{figure}
+
+Next we show that there is $z\in[0,\log(1+w)]$ with
+\begin{equation}\label{e:match}
+\frac{w_1(z)\,\sA_{+,1}}{\sA_+}=\frac{w\,\sL_1}{\sL}.
+\end{equation}
+The right side is the probability that $f$ is open under the measure with density proportional to $e^{-aH(C_i)}$ with respect to $P$. This density is decreasing. For $z=0$ the left side is the probability that $f$ is open under the measure with density proportional to
+\[
+e^{(H+B)(C_i)}\prod_{C\ne C_i}\psi((H+B)(C)),
+\]
+which is increasing by Lemma~\ref{l:psi}(i). By Lemma~\ref{l:fkg}(i) the left side is at least the right side for $z=0$. For $z=\log(1+w)$ the left side is zero. Since it is continuous in $z$, \eqref{e:match} holds for some $z$.
+
+With this $z$ apply Lemma~\ref{l:holder} with $s=a$ to
+\[
+\sL=\sL_0+w\sL_1,\quad \sA_+=\sA_{+,0}(z)+w_1\sA_{+,1},\quad \sT=\sT_0(z)+w_t\sT_1,\quad \sA_-=\sA_{-,0}(z)+w_{-r}\sA_{-,1}.
+\]
+The two assumptions are $\sL_0\sA_{+,0}(z)^a\le\sT_0(z)\sA_{-,0}(z)^a$, which is the induction hypothesis for the graph without $f$, and
+\[
+w\sL_1(w_1\sA_{+,1})^a\le w_t\sT_1(w_{-r}\sA_{-,1})^a,
+\]
+which follows from the induction hypothesis for the contracted graph and from \eqref{e:scalar}, since $w_c=w$ and $w_u=w_t$. This proves the rooted version.
+
+\emph{Step 2: proof of \eqref{e:field}.} Take $B=0$. Then $\sT=Z/q$ and $\sL=\frac Zq\,\E e^{-aH(C_i)}$. The sums $\sA_+$ and $\sA_-$ have the factors $e^{H(C)}+r$ for all $C\ne C_i$, and for $C_i$ the factors $e^{H(C_i)}$ and $1$. By \eqref{e:hit} this gives
+\[
+m_i(H)=\frac{\sA_+-\sA_-}{\sA_++r\sA_-},\qquad\text{so}\qquad \zeta(m_i(H))=\frac{\sA_+}{\sA_-},
+\]
+and the first inequality in \eqref{e:field} is \eqref{e:four}. \leavevmode\phantomsection\label{par:eta}For the second one let $\eta(m)=\zeta(m)^{-a}$ and $x(m)=(1-m)(1+rm)$. Then $\eta'=-aq\,\eta/x=-t\eta/x$ and
+\[
+\eta''=\frac{t\eta}{x^2}\,(t+x')=-\frac{2rtm\,\eta}{x^2}\le0,
+\]
+since $x'=-t-2rm$. So $\eta$ is below its tangent $1-tm$ at zero.
+
+\emph{Step 3: consequences for $\Phi$.} For every $H\ge0$ and $v\ge0$,
+\begin{equation}\label{e:lowerm}
+m_i(vH)\ge\E\Bigl[1-\frac1{\psi(vH(C_i))}\Bigr]\ge\E\bigl[1-e^{-vH(C_i)/q}\bigr].
+\end{equation}
+Here the first inequality follows from \eqref{e:hit} and Lemma~\ref{l:fkg}(i), since $\prod_C\psi(vH(C))$ is increasing, and the second one from $\psi(v)\ge e^{v/q}$. The last expression is concave in $v$ and zero for $v=0$, and for $v=t$ it is at least $t\,m_i(H)$ by \eqref{e:field}. Therefore
+\begin{equation}\label{e:scale}
+m_i(vH)\ge v\,m_i(H)\qquad(0\le v\le t).
+\end{equation}
+\leavevmode\phantomsection\label{par:Fs}Let $F(s)=\Phi(sB)$. By Lemma~\ref{l:psi}(ii), $F'(s)=\frac rq\sum_xB_xm_x(sB)$, and \eqref{e:scale} with $H=sB$ gives
+\begin{equation}\label{e:Fprime}
+\frac{F'(v)}v\ge\frac{F'(s)}s\qquad(0<v\le ts,\ 0<s\le1).
+\end{equation}
+For $r\le s\le1$ put $v(s)=t\sqrt{(s^2-r^2)/(1-r^2)}$. Then $v(s)\le ts$ since $r^2(1-s^2)\ge0$, and $v\,dv=\frac{t^2}{1-r^2}\,s\,ds=a\,s\,ds$. Hence
+\begin{equation}\label{e:Phit}
+\Phi(tB)=\int_0^tF'(v)\,dv=\int_r^1\frac{F'(v(s))}{v(s)}\,a\,s\,ds\ge a\bigl(\Phi(B)-\Phi(rB)\bigr)\ge a\bigl(\Phi(B)-\Phi(-rB)\bigr),
+\end{equation}
+where the last step uses Lemma~\ref{l:psi}(iii). By the induction hypothesis \eqref{e:Phit} also holds for all induced subgraphs of $G$.
+
+\emph{Step 4: the unrooted version.} Now $\sL=Z$ and $\sT=Ze^{\Lambda(tB)}$. Consider the measure $P_H$ on the graph with the ghost, and let $S$ be the set of vertices in $V$ that are joined to $g$. In $\sA_+$ write $e^{h+b'}+r=(e^h-1)e^{b'}+q\psi(b')$ and in $\sA_-$ write $e^h-1+e^{-rb'}+r=(e^h-1)+q\psi(-rb')$. The two terms correspond to the cases that $C$ is joined to $g$ or not. By Lemma~\ref{l:fkg}(iii), with $J=G-S$,
+\[
+\sA_+=Z_H\,\E_H\bigl[e^{B(S)+\Lambda_J(B)}\bigr],\qquad \sA_-=Z_H\,\E_H\bigl[e^{\Lambda_J(-rB)}\bigr],
+\]
+where $Z_H$ is the common value of the two sums for $B=0$. Since $(1+r)/q=1$, \eqref{e:Phit} for $J$ and Lemma~\ref{l:psi}(iii) give
+\[
+B(S)+\Lambda_J(B)-\Lambda_J(-rB)=B(V)+\Phi_J(B)-\Phi_J(-rB)\le B(V)+\tfrac1a\Phi_J(tB)\le B(V)+\tfrac1a\Phi(tB).
+\]
+So $(\sA_+/\sA_-)^a\le e^{aB(V)+\Phi(tB)}=e^{\Lambda(tB)}=\sT/\sL$.
+\end{proof}
+
+For later use we note that \eqref{e:lowerm}, \eqref{e:scale} and \eqref{e:Fprime} hold for every finite graph.
+
+\begin{remark}\label{r:freewired}
+Let $H=n$ on $W$ and $H=0$ elsewhere, and let $n\to\infty$. Then $\E e^{-aH(C_i)}\to P(i\nlra W)$, and $m_i(H)\to P^W(i\lra W)$ since the edges between $W$ and $g$ are open with probability tending to one. So \eqref{e:field} contains \eqref{e:freewired}.
+\end{remark}
+
+\section{The pressure at four fields}\label{s:pressure}
+\leavevmode\phantomsection\label{par:four}%
+Let $k\ge2$ be an integer and let $\eps=\eps_k$, $u=k\eps$ and $c=(k-q)\eps$, as in \eqref{e:rates} with $b=k$.
+
+\begin{lemma}\label{l:pressure}
+For every finite graph and every field $B\ge0$,
+\begin{equation}\label{e:pressure}
+\Phi(uB)-\Phi(cB)\ge\eps\bigl(\Phi(B)-\Phi(rB)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $F(s)=\Phi(sB)$ as before.
+
+\emph{First case: $q\ge2k/(k+1)$.} For $r\le s\le1$ let $v(s)\ge0$ be given by $v^2=c^2+\eps(s^2-r^2)$. By \eqref{e:rel}, $v$ increases from $c$ to $u$. We claim that $v(s)\le ts$. Since $v^2-t^2s^2$ is an affine function of $s^2$, it suffices to check $s=r$ and $s=1$, that is, $c\le tr$ and $u\le t$. The second inequality is in \eqref{e:rel}. \leavevmode\phantomsection\label{par:chi}The first one says that $k-q\le(2k-q)(q-1)$, or
+\[
+\chi(q):=q^2-2(k+1)q+3k\le0 .
+\]
+The function $\chi$ is convex, $\chi(2)=-k$, and $\chi\bigl(\tfrac{2k}{k+1}\bigr)=-k(k-1)^2/(k+1)^2$. So the claim holds. By \eqref{e:Fprime} and $v\,dv=\eps s\,ds$,
+\[
+F(u)-F(c)=\int_r^1\frac{F'(v(s))}{v(s)}\,\eps\,s\,ds\ge\eps\int_r^1F'(s)\,ds .
+\]
+
+\emph{Second case: $q\le2k/(k+1)$.} \leavevmode\phantomsection\label{par:phi}Fix a vertex $x$ and put $\varphi(v)=\E[1-e^{-vB(C_x)/q}]$ for $v\ge0$. This function is concave with $\varphi(0)=0$. By \eqref{e:lowerm} and by \eqref{e:field} with $H=sB$,
+\[
+m_x(vB)\ge\varphi(v),\qquad t\,m_x(sB)\le\varphi(ts).
+\]
+When $v$ runs through $[c,u]$, then $qv$ runs through an interval with midpoint $q(u+c)/2=qt/2$ and length $q(u-c)=q^2\eps$. When $s$ runs through $[r,1]$, then $ts$ runs through an interval with midpoint $t(1+r)/2=qt/2$ and length $t(1-r)=t^2$. The first interval is contained in the second one, because $q^2\eps\le t^2$ is equivalent to $q^2\le(2-q)(2k-q)$ and thus to $q\le2k/(k+1)$. The mean of a concave function over an interval does not increase if the interval is enlarged symmetrically about its midpoint. Together with $q\varphi(v)\ge\varphi(qv)$ this gives
+\[
+\frac1{u-c}\int_c^uq\,\varphi(v)\,dv\ \ge\ \frac1{u-c}\int_c^u\varphi(qv)\,dv\ \ge\ \frac1{1-r}\int_r^1\varphi(ts)\,ds .
+\]
+Since $u-c=q\eps$ and $1-r=t$, we get
+\[
+\int_c^um_x(vB)\,dv\ge\int_c^u\varphi(v)\,dv\ge\frac{\eps}{t}\int_r^1\varphi(ts)\,ds\ge\eps\int_r^1m_x(sB)\,ds .
+\]
+Multiply by $rB_x/q$, sum over $x$ and use Lemma~\ref{l:psi}(ii).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[xscale=7,yscale=1]
+\begin{scope}
+\draw[->] (0,0)--(1.08,0) node[right]{$s$}; \draw[->] (0,-1.3)--(1.08,-1.3) node[right]{$v$};
+\draw[line width=1.6pt] (.6,0)--(1,0); \draw[line width=1.6pt] (.06667,-1.3)--(.33333,-1.3);
+\foreach \s/\l in {.6/$r$,1/$1$} \node[above] at (\s,.05) {\l};
+\foreach \s/\l in {.06667/$c$,.33333/$u$} \node[below] at (\s,-1.35) {\l};
+\draw[dotted,line width=.8pt] (.6,0)--(.06667,-1.3) (.7,0)--(.16159,-1.3) (.8,0)--(.22608,-1.3) (.9,0)--(.28186,-1.3) (1,0)--(.33333,-1.3);
+\node[below,font=\small] at (.6,-1.4) {$q=1.6$};
+\end{scope}
+\begin{scope}[yshift=-3cm]
+\draw[->] (0,0)--(1.08,0) node[right]{$ts$}; \draw[->] (0,-1)--(1.08,-1) node[right]{$qv$};
+\draw[line width=1.6pt] (.16,0)--(.8,0); \draw[line width=1.6pt] (.274286,-1)--(.685714,-1);
+\draw[dotted,line width=.8pt] (.48,.25)--(.48,-1.25);
+\foreach \s/\l in {.16/$tr$,.8/$t$} \node[above] at (\s,.05) {\l};
+\foreach \s/\l in {.274286/$qc$,.685714/$qu$} \node[below] at (\s,-1.05) {\l};
+\node[below,font=\small] at (.95,-1.1) {$q=1.2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two cases in the proof of Lemma~\ref{l:pressure} for $k=2$, where the cases meet at $q=4/3$. Top ($q=1.6$): the points $s\in[r,1]$ are paired with points $v\in[c,u]$, $v\le ts$. Bottom ($q=1.2$): the intervals of $ts$ and $qv$ have the same midpoint, and the second is shorter.}\label{f:intervals}
+\end{figure}
+
+The two cases are shown in Figure~\ref{f:intervals}.
+
+\section{The separation inequality}\label{s:sep}
+\subsection{Four sums with colors}
+\leavevmode\phantomsection\label{par:colors}%
+Let $W$, $k$, $\Fam$ and $D$ be as in Theorem~\ref{t:main} and $1<q<2$, and let $\eps,u,c$ be as in Section~\ref{s:pressure}. For a configuration $\omega$ we call a cluster \emph{terminal} if it meets $W$ and \emph{free} otherwise. Let $\kappa_0(\omega)$ be the number of free clusters and let $S=S(\omega)$ be the union of the terminal clusters. A set $F\in\Fam$ is a \emph{witness} for $\omega$ if its vertices are in $k$ different clusters; so $\omega\in D$ if and only if there is a witness.
+
+Given $\omega$, we color the clusters \emph{active} or \emph{inactive}. Every free cluster is active with probability $1/q$, independently of the other clusters. For the terminal clusters we use one of the following rules:
+\begin{enumerate}
+\item[(0)] all terminal clusters are inactive;
+\item[(1)] all terminal clusters are active;
+\item[($F$)] for a witness $F$: one of the $k$ clusters that meet $F$ is chosen uniformly at random and is active, and the other $k-1$ are inactive. All other terminal clusters are active with probability $1/k$, independently.
+\end{enumerate}
+\leavevmode\phantomsection\label{par:act}Let $\act\subset V$ be the union of the active clusters, and let $\E^0_\omega$, $\E^1_\omega$, $\E^F_\omega$ be the expectations over the colors. Under rule ($F$) every terminal cluster is active with probability $1/k$.
+
+\leavevmode\phantomsection\label{par:sums}%
+For a field $B\ge0$ define
+\begin{align*}
+\sN&=\sum_{\omega\in D}w(\omega)q^{\kappa(\omega)}\,\E^0_\omega\bigl[R\,e^{cB(\act)}\bigr], &
+\sX_+&=\sum_{\omega}w(\omega)q^{\kappa_0(\omega)}\,\E^1_\omega\bigl[R\,e^{B(\act)}\bigr],\\
+\sU&=\sum_{\omega\in D}w(\omega)q^{\kappa(\omega)}\max_F\E^F_\omega\bigl[R\,e^{uB(\act)}\bigr], &
+\sX_-&=\sum_{\omega}w(\omega)q^{\kappa_0(\omega)}\,\E^0_\omega\bigl[R\,e^{-rB(\act)}\bigr],
+\end{align*}
+where the maximum is over the witnesses for $\omega$. In the unrooted version $R=1$. In the version with root $i\in V$ we take the indicator $R=\one\{i\in\act\}$. The weights $w(\omega)q^{\kappa_0(\omega)}$ are those of $P^W$, up to a constant. The aim is the inequality
+\begin{equation}\label{e:sep}
+\sN\,\sX_+^{\eps}\le\sU\,\sX_-^{\eps}.
+\end{equation}
+
+\subsection{The inequality without root}
+\begin{lemma}\label{l:unrooted}
+In the unrooted version, \eqref{e:sep} holds for every finite graph and every field $B\ge0$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:J}The sets $S$ and $J=G-S$ are shown in Figure~\ref{f:SJ}. A free cluster $C$ contributes $q\bigl(\frac1qe^{\sigma B(C)}+\frac rq\bigr)=q\,\psi(\sigma B(C))$ to a sum with rate $\sigma$. By Lemma~\ref{l:fkg}(iii), given $S$ and the edges with an endpoint in $S$, the configuration on $J$ has the free law, both under $P$ and under $P^W$. The event $D$ is determined by the edges with an endpoint in $S$. Let $Z$ and $Z^W$ be the sums of $w(\omega)q^{\kappa(\omega)}$ and of $w(\omega)q^{\kappa_0(\omega)}$, and let $\E^W$ be the expectation for $P^W$. Then
+\begin{equation}\label{e:three}
+\sN=Z\,\E\bigl[\one_De^{\Lambda_J(cB)}\bigr],\qquad \sX_+=Z^W\E^W\bigl[e^{B(S)+\Lambda_J(B)}\bigr],\qquad\sX_-=Z^W\E^W\bigl[e^{\Lambda_J(-rB)}\bigr].
+\end{equation}
+Under rule ($F$) the expectation of $B(\act\cap S)$ is $B(S)/k$. By Jensen's inequality and $u/k=\eps$, the terminal clusters contribute at least $e^{\eps B(S)}$ to $\sU$, so
+\[
+\sU\ge Z\,\E\bigl[\one_De^{\eps B(S)+\Lambda_J(uB)}\bigr].
+\]
+\leavevmode\phantomsection\label{par:EN}Let $\E_{\sN}$ be the expectation for the measure with density proportional to $\one_De^{\Lambda_J(cB)}$ with respect to $P$, and $\E_+$ that for the measure with density proportional to $e^{B(S)+\Lambda_J(B)}$ with respect to $P^W$. Jensen's inequality and $(u-c)/q=\eps$ give
+\begin{equation}\label{e:UN}
+\log\frac{\sU}{\sN}\ge\E_{\sN}\bigl[\eps B(S)+\Lambda_J(uB)-\Lambda_J(cB)\bigr]=\eps B(V)+\E_{\sN}\bigl[\Phi_J(uB)-\Phi_J(cB)\bigr].
+\end{equation}
+\leavevmode\phantomsection\label{par:QJ}In the same way, with $(1+r)/q=1$ and Lemma~\ref{l:psi}(iii),
+\begin{equation}\label{e:XX}
+\log\frac{\sX_+}{\sX_-}\le\E_+\bigl[B(S)+\Lambda_J(B)-\Lambda_J(-rB)\bigr]\le B(V)+\E_+\bigl[Q(J)\bigr],\qquad Q(J)=\Phi_J(B)-\Phi_J(rB).
+\end{equation}
+By \eqref{e:UN}, Lemma~\ref{l:pressure} for $J$ and \eqref{e:XX} it remains to show that
+\begin{equation}\label{e:QQ}
+\E_{\sN}[Q(J)]\ge\E[Q(J)]\ge\E^W[Q(J)]\ge\E_+[Q(J)].
+\end{equation}
+If $\omega$ grows, then $S$ grows and $J$ becomes smaller. So $Q(J)$ and $e^{\Lambda_J(cB)}$ are decreasing functions of $\omega$ by Lemma~\ref{l:psi}(iii), and $\one_D$ is decreasing as well. Hence the first inequality in \eqref{e:QQ} follows from Lemma~\ref{l:fkg}(i), and the second one from Lemma~\ref{l:fkg}(ii). For the third one we note that, by Lemma~\ref{l:fkg}(iii), the law of $S$ under $\E_+$ does not change if the density is replaced by one proportional to $e^{B(S)}\prod_C\psi(B(C))$, where the product is over the free clusters. This density is increasing in $\omega$ by Lemma~\ref{l:psi}(i). So the last inequality follows from Lemma~\ref{l:fkg}(i) for $P^W$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\draw[blob] (-.5,-.5) rectangle (2.3,1.6); \draw[blob] (2.9,-.5) rectangle (5,1.6); \draw[blob,dashed] (5.8,-.7) rectangle (10.6,1.8);
+\node[t] (x) at (0,0) {}; \node[t] (x2) at (1.6,.1) {}; \node[v] (a) at (.6,1) {}; \node[v] (b) at (1.8,1.1) {}; \draw (x)--(a)--(b) (b)--(x2);
+\node[t] (y) at (3.4,0) {}; \node[v] (c) at (4.3,1) {}; \draw (y)--(c);
+\node[v] (d) at (6.4,0) {}; \node[v] (e) at (6.5,1.1) {}; \node[v] (f) at (7.7,.5) {}; \node[v] (h) at (8.9,1.1) {}; \node[v] (k) at (9.9,.2) {}; \node[v] (l) at (8.8,-.2) {};
+\draw (d)--(e) (h)--(k); \draw[dotted] (e)--(f)--(h) (d)--(f) (f)--(l)--(k);
+\draw[dotted] (c)--(e) (y)--(d) (b)--(c) (x2)--(y);
+\node[font=\small] at (.9,-.85) {terminal cluster}; \node[font=\small] at (3.95,-.85) {terminal cluster}; \node[font=\small] at (8.2,-1.05) {$J=G-S$};
+\end{tikzpicture}
+\caption{The proof of Lemma~\ref{l:unrooted}. The set $S$ is the union of the terminal clusters, here two of them with three terminals (squares). All edges between $S$ and its complement are closed, and the configuration on $J$ has the free law. More open edges make $S$ larger and $J$ smaller.}\label{f:SJ}
+\end{figure}
+
+\subsection{The inequality with a root}
+\begin{lemma}\label{l:rooted}
+For every finite graph, every root $i\in V$ and every field $B\ge0$, \eqref{e:sep} holds in the rooted version.
+\end{lemma}
+\begin{proof}
+The edges at $i$ are removed one by one. Each step splits the four sums in the way of \eqref{e:shift}, and Lemmas~\ref{l:scalar} and~\ref{l:holder} put the parts together. If $i\in W$, then $\sN=0$. So let $i\notin W$. Then $\sN,\sU,\sX_+,\sX_->0$, since for $\omega=\emptyset$ every $F\in\Fam$ is a witness and $i$ is in a free cluster. We use induction on $|V|+|E|$. As before, edges with odds zero and loops can be removed. If no edge is left at $i$, the cluster $\{i\}$ contributes the factors $e^{cB_i}$, $e^{B_i}$, $e^{uB_i}$ and $e^{-rB_i}$ to $\sN,\sX_+,\sU,\sX_-$. They cancel in \eqref{e:sep} because $c+\eps=u-r\eps$, and Lemma~\ref{l:unrooted} for $G-\{i\}$ completes this case.
+
+Let $f$ be an edge between $i$ and $j\ne i$ with odds $w>0$, and let the subscripts $0,1$ and the notation $(z)$ have the same meaning as in the proof of Lemma~\ref{l:four}. In the contracted graph, $W$ and the sets in $\Fam$ are replaced by their images. Since $i\notin W$, no two terminals are identified. If $j\in W$, then the new root is a terminal.
+
+\emph{Step 1: the splitting.} We claim that for $z\ge0$
+\begin{gather}
+\sN=\sN_0(z)+w_c\sN_1,\qquad \sX_+=\sX_{+,0}(z)+w_1\sX_{+,1},\qquad \sX_-=\sX_{-,0}(z)+w_{-r}\sX_{-,1},\label{e:splitN}\\
+\sU\ge\sU_0(z)+w_u\sU_1 .\label{e:splitU}
+\end{gather}
+A configuration that contains $f$ has the same clusters, witnesses and colors in the contracted graph. So the four relations hold for $z=0$, as equalities and with $w$ in place of $w_\sigma$. It remains to compare the change of the first term with $(e^{\sigma z}-1)$ times the second sum. The shift of $B_j$ changes the terms in which $j\in\act$, and in all nonzero terms $i\in\act$. Consider a configuration $\omega$ of the graph without $f$ and the part of its weight for which both $i$ and $j$ are active. We compare it with the part of the weight of the same $\omega$ in the contracted graph for which the new root is active. If $C_i=C_j$, there is nothing to do. Let $C_i\ne C_j$.
+
+For $\sN$ and $\sX_-$ both clusters must be free. Their weight is $(q\cdot\frac1q)^2=1$. In the contracted graph the merged cluster is free, too, and has weight $q\cdot\frac1q=1$, and the terminal clusters are the same. Conversely, if the new root is active in the contracted graph, its cluster is free, and so are $C_i$ and $C_j$. For $\sX_+$, a free active cluster has weight $q\cdot\frac1q=1$, and a terminal cluster is active and has weight $1$. So the weights agree again. This proves \eqref{e:splitN}.
+
+For $\sU$ let $\omega\in D$, otherwise the contribution to $\sU_0(z)$ is zero for all $z$. Let $F$ be a witness for which the maximum is attained after the shift. Before the shift the maximum is at least the value for $F$. Hence the increase of the maximum is at most $(e^{uz}-1)$ times the part of $\E^F_\omega[e^{uB(\act)}]$ with $i,j\in\act$. If $C_i$ and $C_j$ both meet $F$, this part is zero, since only one of the $k$ clusters that meet $F$ is active. Otherwise $F$ is also a witness for $\omega$ in the contracted graph. There the number of clusters is smaller by one, so we have to show that
+\begin{equation}\label{e:merge}
+q\cdot(\text{probability that $C_i$ and $C_j$ are active})\le(\text{probability that $C_i\cup C_j$ is active})
+\end{equation}
+for the rule ($F$), jointly with every given coloring of the other clusters. The cases are listed in Table~\ref{tab:merge}; if one of the two clusters meets $F$ and is active, the other $k-1$ clusters that meet $F$ are inactive on both sides. In the last two cases we use $q\le k$. Since the maximum over the witnesses in $\sU_1$ is at least the value for $F$, \eqref{e:splitU} follows.
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|c|c|l}
+$C_i$ and $C_j$ (in some order) & $q\cdot$ both active & merged active & \\ \hline
+free, free & $q\cdot\frac1{q^2}$ & $\frac1q$ & equal\\
+free, terminal & $q\cdot\frac1{qk}$ & $\frac1k$ & equal\\
+terminal, terminal, neither meets $F$ & $q\cdot\frac1{k^2}$ & $\frac1k$ & $\le$\\
+terminal, terminal, exactly one meets $F$ & $q\cdot\frac1{k^2}$ & $\frac1k$ & $\le$
+\end{tabular}
+\caption{The cases of \eqref{e:merge}. In the second row the terminal cluster may or may not meet $F$.}\label{tab:merge}
+\end{table}
+
+\emph{Step 2: the choice of $z$.} We show that there is $z\in[0,\log(1+w)]$ with
+\begin{equation}\label{e:match2}
+\frac{w_1(z)\,\sX_{+,1}}{\sX_+}=\frac{w_c(z)\,\sN_1}{\sN} .
+\end{equation}
+For $z=\log(1+w)$ the left side is zero. By continuity it suffices that the left side is at least the right side for $z=0$. \leavevmode\phantomsection\label{par:nu}Then the two sides are the probabilities that $f$ is open under the measures $\nu_+$ and $\nu_{\sN}$ on $\{\omega\}$ whose weights are the summands of $\sX_+$ and $\sN$.
+
+\leavevmode\phantomsection\label{par:lam}For a graph $J$ with $i\in J$ and a field $B'\ge0$ let $\lambda_J[B']$ be the measure with density proportional to $e^{B'(C_i)}\prod_{C\ne C_i}\psi(B'(C))$ with respect to the random-cluster measure on $J$. By the computation before \eqref{e:hit} it is the restriction to $J$ of the random-cluster measure on the graph with ghost for the field $B'$ in which $i$ and $g$ are identified. In the same way, $\nu_+$ is the restriction to $E$ of the random-cluster measure on the graph with ghost for the field $B$ in which $i$, $g$ and all vertices of $W$ are identified: the clusters that meet $W\cup\{i\}$ have the total factor $e^{B(S\cup C_i)}$, and the other ones have the factor $q\,\psi(B(C))$.
+
+Under $\nu_{\sN}$ we have $\omega\in D$ and $i\notin S$. Condition on $S$ and on the edges with an endpoint in $S$. If $j\in S$, then $f$ is closed. If $j\notin S$, the configuration on $J=G-S$ has the law $\lambda_J[cB]$. By Lemma~\ref{l:fkg}(ii), $\lambda_J[cB]$ is dominated by $\lambda_J[B]$, since $c\le1$, and $\lambda_J[B]$ is dominated by the restriction of $\nu_+$ to the edges of $J$, since it is obtained by deleting all edges with an endpoint in $S\supset W$. So the conditional probability that $f$ is open is at most $\nu_+(f\text{ open})$ in both cases. This proves the claim.
+
+\emph{Step 3: conclusion.} With $z$ from \eqref{e:match2} apply Lemma~\ref{l:holder} with $s=\eps$ to the splittings \eqref{e:splitN} and \eqref{e:splitU}. The first assumption is the induction hypothesis for the graph without $f$. The second one,
+\[
+w_c\sN_1(w_1\sX_{+,1})^\eps\le w_u\sU_1(w_{-r}\sX_{-,1})^\eps,
+\]
+follows from the induction hypothesis for the contracted graph and from Lemma~\ref{l:scalar}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:main} and of the corollaries}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+\leavevmode\phantomsection\label{par:p}Let $1<q<2$ and take $B=0$ in Lemma~\ref{l:rooted}. Put $p=P(i\nlra W\mid D)$. The cluster of $i$ is active with probability $1/q$ if it is free. If it is terminal, it is active with probability $0$, $1$, $1/k$ and $0$ in the four sums $\sN,\sX_+,\sU,\sX_-$. Hence
+\[
+\sN=ZP(D)\frac pq,\quad \sU=ZP(D)\Bigl(\frac pq+\frac{1-p}k\Bigr),\quad \sX_+=Z^W\Bigl(m_*+\frac{1-m_*}q\Bigr),\quad \sX_-=Z^W\,\frac{1-m_*}q ,
+\]
+and $\sX_+/\sX_-=\zeta(m_*)$. So \eqref{e:sep} says that
+\[
+p\,\zeta(m_*)^{\eps}\le p+\frac qk(1-p),
+\]
+which is the first inequality in \eqref{e:main}. The second one holds because $m\le m_*$ by Lemma~\ref{l:fkg}(ii) and $\beta_k$ is decreasing. For the third one let $y=\zeta(m)\ge1$. Then
+\[
+\frac q{ky^\eps-(k-q)}\le y^{-\eps}\le(1-m)^\eps ;
+\]
+the first inequality is equivalent to $(k-q)(y^\eps-1)\ge0$, and the second one to $1+rm\ge1$. If $m=1$ there is nothing to prove; since all odds are finite, $m<1$. The case $q=1$ follows by continuity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:linear}]
+We show that $\beta_k$ is concave on $[0,1)$. Write $\eps=\eps_k$, $y=\zeta(m)^\eps$ and $x=(1-m)(1+rm)$, where now $1\le q<2$. Then $\zeta'/\zeta=q/x$, so $y'=\eps qy/x$, and by \eqref{e:beta}
+\[
+\beta_k'=-\frac{k}{q}\,\beta_k^2\,y'=-k\eps\,\frac{\beta_k^2\,y}{x} .
+\]
+Since $x'=-(t+2rm)$, the logarithmic derivative of $\beta_k^2y/x$ is
+\[
+\frac{-2k\eps\,\beta_ky+\eps q+t+2rm}{x}=\frac{2k\eps(1-\beta_ky)+2rm}x\ge0,
+\]
+where we used $\eps q+t=2k\eps$ and $\beta_ky\le1$. So $\beta_k'$ is nonincreasing, and $\beta_k(m)\le1+\beta_k'(0)m=1-k\eps m$. The inequalities now follow from Theorem~\ref{t:main}. The constant is optimal, since by Theorem~\ref{t:sharp} the infimum of $P(i\lra W\mid D)/m$ for given $m=P(i\lra W)$ is $(1-\beta_k(m))/m$, which tends to $k\eps$ as $m\to0$. As $P^W(i\lra W)\ge m$, this applies to both inequalities.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:infinite}]
+Let $n$ be so large that $W\cup\{i\}\subset V_n$. By Lemma~\ref{l:fkg}(ii), $P_n$ is dominated by the restriction of $P_{n+1}$, so $P_n$ is dominated by the restriction of $P_\infty$. \leavevmode\phantomsection\label{par:An}Let $A$ be an event that is a finite combination, by unions and intersections, of events $\{x\lra y\}$, and let $A_n$ be the same combination of the events that $x$ and $y$ are joined by open edges inside $V_n$. Then $A_n$ increases to $A$, and $P_n(A_n)\le P_\infty(A_n)\le P_\infty(A)$. On the other hand $P_n(A_n)\ge P_n(A_l)$ for $n\ge l$, and $P_n(A_l)\to P_\infty(A_l)$. Hence $P_n(A_n)\to P_\infty(A)$. Apply this to the events $\{i\lra W\}$, $D^c$ and $\{i\lra W\}\cup D^c$. The probabilities of $i\nlra W$, $D$ and $D\cap\{i\nlra W\}$ for the finite graphs converge, and \eqref{e:main} and Corollary~\ref{c:linear} pass to the limit. The function $\beta_k$ is continuous on $[0,1]$.
+\end{proof}
+
+\section{Trees on which the bound is attained in the limit}\label{s:sharp}
+\leavevmode\phantomsection\label{par:tree}%
+In this section $1\le q<2$, $W$ has $k$ elements and $\Fam=\{W\}$, so $D$ is the event that all terminals are in different clusters. Let $T_n$ be the binary tree of depth $n$, whose root we call $\varrho$. All edges of $T_n$ have odds $q$, and every one of the $2^n$ leaves is joined to every terminal by an edge with odds $1$. See Figure~\ref{f:tree}. For $k=2$ this is a variant of the graph in \cite[Proposition 11]{Pei}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[level distance=9mm]
+\node[v,label=right:$i$] (i) at (0,3.6) {};
+\foreach \X/\n in {-4/a,0/b,4/d}{
+ \node[v] (\n) at (\X,2.6) {};
+ \node[v] (\n1) at (\X-.8,1.8) {}; \node[v] (\n2) at (\X+.8,1.8) {};
+ \node[v] (\n11) at (\X-1.2,1) {}; \node[v] (\n12) at (\X-.4,1) {}; \node[v] (\n21) at (\X+.4,1) {}; \node[v] (\n22) at (\X+1.2,1) {};
+ \draw (\n)--(\n1) (\n)--(\n2) (\n1)--(\n11) (\n1)--(\n12) (\n2)--(\n21) (\n2)--(\n22);
+ \draw (i)--(\n);
+}
+\node[t,label=below:$x_1$] (x) at (-1.8,-.9) {}; \node[t,label=below:$x_2$] (y) at (1.8,-.9) {};
+\foreach \n in {a,b,d}{\foreach \l in {11,12,21,22}{\draw[dotted] (\n\l)--(x); \draw[dotted] (\n\l)--(y);}}
+\draw[dashed] (x)--(y);
+\node[font=\small] at (-2.5,3.35) {odds $\vartheta$}; \node[font=\small] at (5.35,2.25) {odds $q$}; \node[font=\small] at (4.2,-.1) {odds $1$};
+\end{tikzpicture}
+\caption{The graph of Section~\ref{s:sharp} for $k=2$ with three copies of $T_2$. The dashed edge between the terminals has large odds.}\label{f:tree}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:hratio}%
+We compare two situations. In the first one the terminals are identified (measure $P^W$); put $\alpha=1$. In the second one we condition on $D$; put $\alpha=k$. In both cases a cluster that contains a terminal has a weight that does not depend on the configuration, and every other cluster has weight $q$. Consider the tree $T_n$ with its edges to $W$. Fix a terminal $x$. Let $h_n^{(\alpha)}$ be the total weight of the configurations with $\varrho\lra x$ divided by the total weight of those with $\varrho\nlra W$, where the factor $q$ of the cluster of $\varrho$ is left out in the denominator. In the second situation this does not depend on $x$ by symmetry, and the configurations with $\varrho\lra W$ have the total weight $\alpha h_n^{(\alpha)}$ in the same units.
+
+For $n=0$ the root is a leaf, joined to the $k$ terminals by edges with odds one. In the first situation at least one of them has to be open, in the second one precisely the edge to $x$. So
+\begin{equation}\label{e:init}
+h_0^{(1)}=2^k-1,\qquad h_0^{(k)}=1 .
+\end{equation}
+\leavevmode\phantomsection\label{par:bran}Suppose that a vertex $\varrho'$ is joined to the root $\varrho$ of a copy of $T_n$ by an edge with odds $\vartheta$. If $\varrho'$ is not joined to $W$, then this branch contributes $q+\alpha h$ if the edge is closed and $\vartheta$ if it is open, where $h=h_n^{(\alpha)}$. If the cluster of $\varrho'$ is allowed to contain $x$, there is the additional contribution $\vartheta h$. So the branch multiplies the ratio $1+h$ at $\varrho'$ by
+\begin{equation}\label{e:branch}
+1+\frac{\vartheta h}{q+\vartheta+\alpha h} .
+\end{equation}
+\leavevmode\phantomsection\label{par:Gam}With two branches and $\vartheta=q$ this gives $h^{(\alpha)}_{n+1}=\Gamma_\alpha(h^{(\alpha)}_n)$ with
+\begin{equation}\label{e:rec}
+\Gamma_\alpha(h)=\Bigl(1+\frac{qh}{2q+\alpha h}\Bigr)^2-1=h-\frac{2\alpha-q}{4q}\,h^2+O(h^3)\qquad(h\to0).
+\end{equation}
+
+\begin{lemma}\label{l:ratio}
+$h_n^{(1)}\to0$, $h_n^{(k)}\to0$ and $h_n^{(k)}/h_n^{(1)}\to\eps_k$ as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+For $h>0$,
+\[
+\Gamma_\alpha(h)=\frac{qh\,(4q+2\alpha h+qh)}{(2q+\alpha h)^2}<h,
+\]
+because $(2q+\alpha h)^2-q(4q+2\alpha h+qh)=h(2q\alpha-q^2)+\alpha^2h^2>0$ for $\alpha\ge1$ and $q<2$. So $h_n^{(\alpha)}$ decreases, and its limit is a fixed point of $\Gamma_\alpha$, hence zero. By \eqref{e:rec}, $1/h_{n+1}^{(\alpha)}-1/h_n^{(\alpha)}\to(2\alpha-q)/(4q)$, and therefore $1/(n\,h_n^{(\alpha)})\to(2\alpha-q)/(4q)>0$. The quotient of the limits for $\alpha=1$ and $\alpha=k$ is $(2-q)/(2k-q)$.
+\end{proof}
+
+Figure~\ref{f:ratio} shows the quotient for $k=2$, and the conditional probabilities in the following proof.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.49\linewidth]{fig/ratio.pdf}\hfill\includegraphics[width=.49\linewidth]{fig/approach.pdf}
+\caption{Left: the quotients $y_n/x_n=h_n^{(2)}/h_n^{(1)}$ for $k=2$ and their limits $\eps_2$ (thin lines). The first point is $n=0$. Right: $P(i\nlra W\mid D)$ for the graphs of the proof of Theorem~\ref{t:sharp} with $k=2$ and $P^W(i\lra W)=4/5$, as a function of the depth $n$, and the values $\beta_2(4/5)$ (thin lines). The convergence becomes slow as $q$ approaches $2$.}\label{f:ratio}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{t:sharp}]
+By Theorem~\ref{t:main} the supremum is at most $\beta_k(m)$. \leavevmode\phantomsection\label{par:M}Join the vertex $i$ to the roots of $M$ disjoint copies of $T_n$ by edges with odds $\vartheta$. The copies use the same terminals. Let $\bar h=\bar h^{(\alpha)}$ be the ratio at $i$ in the two situations. By \eqref{e:branch},
+\begin{equation}\label{e:ati}
+1+\bar h^{(\alpha)}=\Bigl(1+\frac{\vartheta h_n^{(\alpha)}}{q+\vartheta+\alpha h_n^{(\alpha)}}\Bigr)^M .
+\end{equation}
+If $i\nlra W$, the cluster of $i$ has the weight $q$. Hence $P^W(i\nlra W)=q/(q+\bar h^{(1)})$, so that $\zeta(P^W(i\lra W))=1+\bar h^{(1)}$ by the definition of $\zeta$, and
+\begin{equation}\label{e:condmiss}
+P(i\nlra W\mid D)=\frac q{q+k\bar h^{(k)}} .
+\end{equation}
+
+Let first $0<m'<1$. For given $n$ choose $M\ge n$ so large that $(1+h_n^{(1)})^M>\zeta(m')$. The right side of \eqref{e:ati} for $\alpha=1$ increases continuously from $1$ to $(1+h_n^{(1)})^M$ as $\vartheta$ goes from $0$ to $\infty$, so there is $\vartheta=\vartheta_n(m')$ with $P^W(i\lra W)=m'$. For this $\vartheta$ and $n\to\infty$,
+\[
+\frac{\log(1+\bar h^{(k)})}{\log\zeta(m')}=\frac{\log\bigl(1+\vartheta h_n^{(k)}/(q+\vartheta+kh_n^{(k)})\bigr)}{\log\bigl(1+\vartheta h_n^{(1)}/(q+\vartheta+h_n^{(1)})\bigr)}\to\eps_k,
+\]
+by Lemma~\ref{l:ratio}, since the two fractions inside the logarithms tend to zero and their quotient tends to $\eps_k$, uniformly in $\vartheta>0$. Inserting this in \eqref{e:condmiss} gives
+\begin{equation}\label{e:limit}
+P(i\nlra W\mid D)\to\frac q{q+k(\zeta(m')^{\eps_k}-1)}=\beta_k(m').
+\end{equation}
+
+It remains to replace the wired probability by $P(i\lra W)$. \leavevmode\phantomsection\label{par:tau}Let $W=\{x_1,\dots,x_k\}$ and add the edges $x_lx_{l+1}$, $1\le l<k$, with odds $\tau$. On $D$ these edges are closed, so $P(\,\cdot\mid D)$ does not depend on $\tau$. For $\tau\to\infty$ they are all open with probability tending to one, and $P(i\lra W)\to P^W(i\lra W)$. Let $0<m_1<m<m_2<1$ and choose $n$, $M$ and $\vartheta_n(m_1)<\vartheta_n(m_2)$ as above, with the same $M$ for both. If $\tau$ is large enough, then $P(i\lra W)<m$ for $\vartheta=\vartheta_n(m_1)$ and $P(i\lra W)>m$ for $\vartheta=\vartheta_n(m_2)$. By continuity $P(i\lra W)=m$ for some $\vartheta$ between these two values. By \eqref{e:ati} and \eqref{e:condmiss}, $P(i\nlra W\mid D)$ is decreasing in $\vartheta$, so for this $\vartheta$ it is at least its value for $\vartheta_n(m_2)$, which tends to $\beta_k(m_2)$ as $n\to\infty$. Since $\beta_k$ is continuous and $m_2>m$ is arbitrary, the supremum is $\beta_k(m)$.
+
+Finally, $\zeta(m)(1-m)\to q$ as $m\to1$, so $\beta_k(m)(1-m)^{-\eps_k}\to q^{1-\eps_k}/k>0$. If $\eps>\eps_k$, then $\beta_k(m)>(1-m)^\eps$ for $m$ close to one, and by the first part there is a finite graph with $P(i\lra W)=m$ and $P(i\nlra W\mid D)>(1-m)^\eps$.
+\end{proof}
+
+\begin{remark}\label{r:weights}
+Lemma~\ref{l:ratio} explains the exponent. In the first situation all clusters that meet $W$ count as one, which is the case $\alpha=1$ of \eqref{e:rec}. Given $D$, a cluster that is joined to one of the $k$ terminals has $k$ possibilities, and $\alpha=k$. If every leaf is itself a terminal, then under the free measure a cluster that contains leaves has weight $q$, and the same recursion holds with $\alpha=q$. The quotient of the quadratic coefficients for $\alpha=1$ and a general $\alpha$ is $(2-q)/(2\alpha-q)$. For $\alpha=q$ this is the exponent $(2-q)/q$ in \eqref{e:freewired}. For $\alpha=k$ it is $\eps_k$. Lemma~\ref{l:scalar} with $b=q$ and $b=k$ treats the two cases together.
+\end{remark}
+
+\section{Open problems}\label{s:open}
+\leavevmode\phantomsection\label{par:open}%
+\begin{enumerate}
+\item \emph{Sets of test vertices.} Does Theorem~\ref{t:main} hold with $i$ replaced by a set $S\subset V\setminus W$, that is, is $P(S\nlra W\mid D)\le P(S\nlra W)^{\eps_k}$ if $S\nlra W$ means that no vertex of $S$ is joined to $W$? If $W$ has only $k$ elements, the graph is a union of subgraphs that share only the vertices of $W$, and $S$ has one vertex in each of them, this holds, because the subgraphs are independent given $D$ and also under $P^W$, and because $\beta_k(m_*)\le(1-m_*)^{\eps_k}$. Among the 900 random graphs described in the section on code and data there was no violation for $S=V\setminus W$. In the comparison of free and wired measures the same question arises: for sets, Gladden \cite[Theorem C]{Gladden} has the exponent $((2-q)/q)^2$ in place of $(2-q)/q$. The step that fails in our proof is the inequality without root, because the measure in \eqref{e:three} that belongs to $\sN$ would also be conditioned on $S\nlra W$.
+\item \emph{General vertex weights.} What is the optimal exponent $\gamma$ in \eqref{e:WY} for $1<q<2$? It is at least $((2-q)/500)^2$ by \cite{WY2} and at most $(2-q)/(4-q)$ by \cite{Pei}. For $q=1$ it is $1/3$ \cite{WY1,Pei}. If a cluster can become large by a merger of small ones, then $D(A_-,A_+)$ is not a decreasing event, and the argument for \eqref{e:QQ} does not apply.
+\item \emph{Independent percolation.} For $q=1$ and $k\ge2$ the exponent is $1/(2k-1)$. Is there a proof for independent percolation that does not use an external field and gives $\beta_k$?
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic). The agents were connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and worked inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source of this paper, the program that draws the figures and the program that tests the inequalities of Sections~\ref{s:field}--\ref{s:sep} on small graphs are at \url{https://github.com/yspennstate/random-cluster-separation-exponent}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not use a computer. The test program enumerates all configurations of random graphs with at most seven vertices and eight edges in floating-point arithmetic. In 900 graphs it found no violation of \eqref{e:main}, \eqref{e:sep}, \eqref{e:splitU}, \eqref{e:pressure}, \eqref{e:field} or Corollary~\ref{c:linear} beyond rounding errors.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed Theorems~\ref{t:main} and~\ref{t:sharp} and gave their first proofs. Claude Sonnet 5.5 and Claude Sonnet 5.6 (Anthropic) agents rederived the steps of these proofs by hand and tested the inequalities on small graphs. A Claude Opus 5.6 (Anthropic) agent rederived all proofs, proved Corollaries~\ref{c:linear} and~\ref{c:infinite}, searched the literature, wrote the programs for the tests and figures, and wrote the paper. The proofs have been checked by AI agents and have yet to be formalized in a proof assistant. The author takes full responsibility for the content of the paper.
+
+The question answered here for one test vertex is that of Pei \cite{Pei}, and the separation inequality and the method of shifted fields are due to Wu and Yang \cite{WY2}. Proposition~\ref{p:field} is due to Gladden \cite{Gladden}.
+
+\begin{thebibliography}{99}
+\bibitem{FKG} \raggedright C.~M.~Fortuin, P.~W.~Kasteleyn and J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103. \url{https://doi.org/10.1007/BF01651330}
+\bibitem{Gladden} \raggedright M.~Gladden, \emph{The inverse-square critical jump and field inequalities for random clusters below weight two}, preprint, December 2026. \url{https://hexagonmath.org/abs/2612.09155v1}
+\bibitem{Grimmett} \raggedright G.~Grimmett, \emph{The Random-Cluster Model}, Grundlehren der mathematischen Wissenschaften \textbf{333}, Springer, Berlin, 2006. \url{https://doi.org/10.1007/978-3-540-32891-9}
+\bibitem{JLS} \raggedright J.~Jiang, S.~Lang and Y.~Sun, \emph{A connection inequality for the random-cluster model}, preprint, October 2026. \url{https://arxiv.org/abs/2610.26419}
+\bibitem{Pei} \raggedright Y.~R.~Pei, \emph{Free and wired random-cluster measures with cluster weight below two}, preprint, December 2026. \url{https://doi.org/10.5281/zenodo.25617203}
+\bibitem{WY1} \raggedright W.~Wu and S.~Yang, \emph{A new proof for $\theta(p_c)=0$}, preprint, December 2026. \url{https://arxiv.org/abs/2612.32129}
+\bibitem{WY2} \raggedright W.~Wu and S.~Yang, \emph{Continuity of the phase transition for the random-cluster model with $1<q<2$}, preprint, December 2026. \url{https://arxiv.org/abs/2612.37386}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$G$, $V$, $E$, $f$, $w_f$ & finite graph, its vertex set and edge set; an edge; its odds & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\[4pt]
+$q$, $P$, $\omega$, $w(\omega)$ & cluster weight; random-cluster measure; set of open edges; product of the odds of the open edges & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\[4pt]
+$\kappa(\omega)$, $Z$ & number of clusters; normalizing sum & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:kap]{p.~\pageref*{par:kap}}\\[4pt]
+$p_f$ & probability parameter of an edge & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:pf]{p.~\pageref*{par:pf}}\\[4pt]
+$x\lra y$, $x\lra W$, $x\nlra W$ & the vertices $x$ and $y$ are in the same cluster; $x$ is joined to some vertex of $W$; it is not & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:conn]{p.~\pageref*{par:conn}}\\[4pt]
+$P^W$ & random-cluster measure with the vertices of $W$ identified & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:PW]{p.~\pageref*{par:PW}}\\[4pt]
+$W$, $k$, $\Fam$, $F$, $D$, $i$ & set of terminals; size of the members of the family; the family; one of its members; event that the vertices of some member are in different clusters; test vertex & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:D]{p.~\pageref*{par:D}}\\[4pt]
+$\zeta(m)$, $\eps_k$, $\beta_k(m)$ & odds function; optimal exponent; largest conditional probability of missing $W$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:zeta]{p.~\pageref*{par:zeta}}\\[4pt]
+$m$, $m_*$ & probability of $i\lra W$ under the free and under the wired measure & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:m]{p.~\pageref*{par:m}}\\[4pt]
+$\rho_x$, $n$, $A_-$, $A_+$, $D(A_-,A_+)$, $S$, $V_S$, $\gamma$ & vertex weights; size of a large cluster; source sets; event of two different large clusters; test set; event that no large cluster meets it; exponent. Used only for the comparison with earlier results and in the open problems & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:WY]{p.~\pageref*{par:WY}}\\[4pt]
+$\theta^0$, $\theta^1$ & percolation probabilities of the free and of the wired measure in infinite volume & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:theta]{p.~\pageref*{par:theta}}\\[4pt]
+$V_n$, $P_n$, $P_\infty$ & finite sets increasing to $V$; free measures on them; their limit & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:inf]{p.~\pageref*{par:inf}}\\[4pt]
+$r$, $t$, $a$ & the distance of $q$ from one, the distance of $q$ from two, and the quotient of $t$ and $q$ & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:rt]{p.~\pageref*{par:rt}}\\[4pt]
+$\E_\mu$, $X$, $Y$ & expectation for a measure $\mu$; two monotone functions of the configuration & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:dom]{p.~\pageref*{par:dom}}\\[4pt]
+$\E$ & expectation for the measure $P$ & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:EP]{p.~\pageref*{par:EP}}\\[4pt]
+$G-S$ & graph induced on the complement of $S$ & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:GS]{p.~\pageref*{par:GS}}\\[4pt]
+$T$ & in the comparison lemma, a set of vertices & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:T]{p.~\pageref*{par:T}}\\[4pt]
+$H$, $H(S)$ & field; sum of a field over a vertex set & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:field]{p.~\pageref*{par:field}}\\[4pt]
+$\psi(v)$, $I(v)$, $e$ & base of the natural logarithm is $e$; factor of a cluster with total field $v$, and its logarithm after centering & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:psi]{p.~\pageref*{par:psi}}\\[4pt]
+$\Lambda$, $\Phi$ & logarithm of the normalized partition function in a field, and the same after centering & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:Phi]{p.~\pageref*{par:Phi}}\\[4pt]
+$\Lambda_J$, $\Phi_J$ & the same two functions for the graph $J$ & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:LJ]{p.~\pageref*{par:LJ}}\\[4pt]
+$g$, $P_H$, $m_x(H)$ & ghost vertex; measure with edges to the ghost; probability that $x$ is joined to $g$ & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:ghost]{p.~\pageref*{par:ghost}}\\[4pt]
+$b$, $\eps$, $u$, $c$ & parameter, equal to $q$ or $k$; exponent; two rates of the field & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:kappa]{p.~\pageref*{par:kappa}}\\[4pt]
+$w$, $z$, $\sigma$, $w_\sigma$ & odds of the edge that is split; shift of the field; rate of a sum; odds after the shift & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:wsig]{p.~\pageref*{par:wsig}}\\[4pt]
+$f(v)$, $a_j$ & logarithm of the odds quotient and its Taylor coefficients (second use of $f$) & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:fv]{p.~\pageref*{par:fv}}\\[4pt]
+$d_j$ & coefficients of the difference of the two sides & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:fv]{p.~\pageref*{par:fv}}\\[4pt]
+$N_0$, $n_1$, $X_0$, $x_1$, $U_0$, $u_1$, $Y_0$, $y_1$, $N$, $X$, $s$ & numbers in the splitting lemma, and the exponent there & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:hold]{p.~\pageref*{par:hold}}\\[4pt]
+$U$, $Y$ & upper sums in the splitting lemma (second use of $Y$) & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:UY]{p.~\pageref*{par:UY}}\\[4pt]
+$\theta$, $\lambda$ & common fraction of the contracted part; weight in the mean of two products (second use of $\theta$) & \hyperref[s:prelim]{\S\ref*{s:prelim}} & \hyperref[par:hoelder]{p.~\pageref*{par:hoelder}}\\[4pt]
+$C_i$ & cluster of the vertex $i$ & \hyperref[s:field]{\S\ref*{s:field}} & \hyperref[par:Ci]{p.~\pageref*{par:Ci}}\\[4pt]
+$B$, $\sL$, $\sA_+$, $\sA_-$, $\sT$, $h$, $b'$ & auxiliary field; four sums for one source; total fields of a cluster & \hyperref[s:field]{\S\ref*{s:field}} & \hyperref[par:foursums]{p.~\pageref*{par:foursums}}\\[4pt]
+$\sY$ & any one of the four sums; the index $0$ means deletion of the edge and $1$ contraction & \hyperref[s:field]{\S\ref*{s:field}} & \hyperref[par:sigsum]{p.~\pageref*{par:sigsum}}\\[4pt]
+$\eta(m)$, $x(m)$ & power of the odds function, and the product in its derivative (second use of $x$) & \hyperref[s:field]{\S\ref*{s:field}} & \hyperref[par:eta]{p.~\pageref*{par:eta}}\\[4pt]
+$F(s)$ & pressure along a ray (second use of $F$) & \hyperref[s:field]{\S\ref*{s:field}} & \hyperref[par:Fs]{p.~\pageref*{par:Fs}}\\[4pt]
+$\chi(q)$ & quadratic polynomial that decides the first case & \hyperref[s:pressure]{\S\ref*{s:pressure}} & \hyperref[par:chi]{p.~\pageref*{par:chi}}\\[4pt]
+$\varphi(v)$ & averaged concave function & \hyperref[s:pressure]{\S\ref*{s:pressure}} & \hyperref[par:phi]{p.~\pageref*{par:phi}}\\[4pt]
+$\kappa_0$, $S$ & number of free clusters; union of the terminal clusters (second use of $S$) & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:colors]{p.~\pageref*{par:colors}}\\[4pt]
+$\act$, $\E^0_\omega$, $\E^1_\omega$, $\E^F_\omega$ & set of active vertices; expectations over the colors for the three rules & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:act]{p.~\pageref*{par:act}}\\[4pt]
+$\sN$, $\sX_+$, $\sU$, $\sX_-$, $R$ & four sums for the separation inequality; root factor & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:sums]{p.~\pageref*{par:sums}}\\[4pt]
+$J$, $Z^W$, $\E^W$ & graph outside the terminal clusters; normalizing sum and expectation for $P^W$ & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:J]{p.~\pageref*{par:J}}\\[4pt]
+$\E_{\sN}$, $\E_+$ & two tilted expectations & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:EN]{p.~\pageref*{par:EN}}\\[4pt]
+$Q(J)$ & pressure difference & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:QJ]{p.~\pageref*{par:QJ}}\\[4pt]
+$\nu_+$, $\nu_{\sN}$ & measures given by the summands of two of the sums & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:nu]{p.~\pageref*{par:nu}}\\[4pt]
+$\lambda_J[B']$ & tilted measure on the graph $J$ & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:lam]{p.~\pageref*{par:lam}}\\[4pt]
+$p$ & conditional probability of missing $W$ given $D$ & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:p]{p.~\pageref*{par:p}}\\[4pt]
+$A$, $A_n$ & event built from connection events, and its version inside $V_n$ & \hyperref[s:sep]{\S\ref*{s:sep}} & \hyperref[par:An]{p.~\pageref*{par:An}}\\[4pt]
+$T_n$, $\varrho$ & binary tree of depth $n$ and its root & \hyperref[s:sharp]{\S\ref*{s:sharp}} & \hyperref[par:tree]{p.~\pageref*{par:tree}}\\[4pt]
+$\alpha$, $h_n^{(\alpha)}$ & weight factor of the clusters that reach a terminal; ratio at the root & \hyperref[s:sharp]{\S\ref*{s:sharp}} & \hyperref[par:hratio]{p.~\pageref*{par:hratio}}\\[4pt]
+$\vartheta$ & odds of an edge to the root of a tree & \hyperref[s:sharp]{\S\ref*{s:sharp}} & \hyperref[par:bran]{p.~\pageref*{par:bran}}\\[4pt]
+$\Gamma_\alpha$ & recursion for the ratio & \hyperref[s:sharp]{\S\ref*{s:sharp}} & \hyperref[par:Gam]{p.~\pageref*{par:Gam}}\\[4pt]
+$M$, $\bar h$, $\bar h^{(\alpha)}$ & number of copies of the tree; ratio at $i$ & \hyperref[s:sharp]{\S\ref*{s:sharp}} & \hyperref[par:M]{p.~\pageref*{par:M}}\\[4pt]
+$x_l$, $\tau$ & the terminals; odds of the edges between them & \hyperref[s:sharp]{\S\ref*{s:sharp}} & \hyperref[par:tau]{p.~\pageref*{par:tau}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}
